@@ -1,0 +1,553 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Alexander Salganik -- CV
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,10pt]{article}
+
+% Encoding and fonts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+% Machine-readable text: correct Unicode for ligatures/symbols, no hyphenation
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
+
+% Colors
+\usepackage{xcolor}
+\definecolor{AccentColor}{HTML}{1565C0}      % blue for headings
+\definecolor{SecondaryColor}{HTML}{000000}   % main text
+\definecolor{LinkColor}{HTML}{C62828}        % red for links
+
+% Page geometry and spacing
+\usepackage[margin=0.8in]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{tabularx}
+
+% Header / footer
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{gray}Alexander Salganik, Curriculum Vitae, last updated November 2026, page \thepage\ of \pageref{LastPage}}
+
+% Hyperlinks
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=LinkColor,
+    urlcolor=LinkColor,
+    pdftitle={Alexander Salganik - Curriculum Vitae},
+    pdfauthor={Alexander Salganik},
+    pdfsubject={CV: PhD student in high-energy astrophysics, X-ray pulsars, X-ray polarimetry},
+    pdfkeywords={X-ray pulsars, neutron stars, accretion, X-ray polarimetry, IXPE, NuSTAR, quasi-periodic oscillations, timing, spectroscopy},
+    pdflang={en},
+}
+
+% Section formatting
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{AccentColor}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{AccentColor}}{}{0em}{}
+
+% Bullets
+\setlist[itemize]{label=\textcolor{AccentColor}{$\bullet$}}
+
+% Two-column item: description (left) + date (right)
+% Date first, then description (keeps date and text on one line for text extraction)
+\usepackage{etoolbox}
+\newcommand{\cvitem}[2]{\ifblank{#2}{#1}{\textbf{#2} --- #1}}
+
+% Dates
+\newcommand{\daterange}[2]{\textcolor{SecondaryColor}{#1--#2}}
+\newcommand{\cvmonthyear}[2]{\textcolor{SecondaryColor}{#1~#2}}
+\newcommand{\monthrange}[3]{\textcolor{SecondaryColor}{#1--#2~#3}}
+
+% Publication item
+\newcommand{\pubitem}[4]{%
+  % #1 = Title, #2 = Authors, #3 = Journal info, #4 = Year
+  \textbf{\textit{#1}} (#4)\newline
+  #2\newline
+  #3%
+}
+
+\newcommand{\me}{\textbf{Salganik~A.}}
+\newcommand{\invited}{\textbf{(invited)}}
+
+
+\begin{document}
+
+%======================
+% Title and Contact Info
+%======================
+\begin{center}
+    {\Huge \textbf{\textcolor{AccentColor}{Alexander Salganik}}}\\[0.5em]
+    {\large PhD Student in Astrophysics}\\[0.5em]
+    Department of Physics and Astronomy, University of Turku, Finland\\[0.5em]
+    Email: \href{mailto:alsalganik@gmail.com}{alsalganik@gmail.com},
+    \href{mailto:alexander.a.salganik@utu.fi}{alexander.a.salganik@utu.fi}\\[0.3em]
+    ORCID: \href{https://orcid.org/0000-0003-2609-8838}{0000-0003-2609-8838}\\[0.3em]
+    Publications: \href{https://ui.adsabs.harvard.edu/search/q=author\%3A\%22Salganik\%2C\%20A\%22&sort=date\%20desc\%2C\%20bibcode\%20desc}{NASA ADS, author ``Salganik, A''}
+\end{center}
+
+\vspace{0.5em}
+
+%======================
+% Summary
+%======================
+\section*{Summary}
+Third-year PhD student in high-energy astrophysics studying
+accretion onto strongly magnetized neutron stars.
+First author of ten papers (seven published in A\&A and MNRAS,
+two in press and one submitted) and PI of 12 successful
+X-ray observing proposals, including 1.6\,Ms of IXPE General
+Observer time and $\sim$600\,ks of Director's Discretionary Time.
+My research combines broadband X-ray spectroscopy, timing
+and polarimetry. Highlights include the discovery of QPO
+frequency hysteresis in an X-ray pulsar, the first detection
+of X-ray polarization from a pulsar accreting from a red
+supergiant, and new observational constraints on accretion
+at low mass-accretion rates. I also work on statistical
+methods for neutron-star geometry inference, investigating
+parameter recovery and systematic biases using simulated
+polarization data.
+%======================
+% Education
+%======================
+\section*{Education}
+
+\textbf{University of Turku}, Finland (2024--present)\\
+PhD in Astrophysics \\
+Thesis: \textit{Study of spectral, timing, and polarimetric properties of X-ray pulsars with space observatories}\\
+Supervisors: Prof.~Juri Poutanen, Dr.~Sergey Tsygankov
+
+\textbf{St.~Petersburg State University}, Russia (2018--2024)\\
+Integrated Bachelor's and Master's Degree in Astrophysics (with Distinction)
+
+%======================
+% Research Experience
+%======================
+\section*{Research Experience}
+
+\textbf{University of Turku} (2024--present)\\
+\textit{Doctoral Researcher}, High-Energy Astrophysics group
+\begin{itemize}[leftmargin=*, topsep=0.2em, itemsep=0.1em]
+    \item First detection of X-ray polarization from a pulsar accreting
+          from a red supergiant (4U~1954$+$319) as PI of the IXPE and NuSTAR
+          observations; ongoing first polarimetric study of
+          1E~1145.1$-$6141 (PI, IXPE GO program).
+    \item \textbf{Discovery of a new phenomenon:} frequency hysteresis of quasi-periodic
+          oscillations in an X-ray pulsar (1A~1118$-$61). At the same luminosity the QPO
+          frequency is $\sim$35\% higher on the outburst rise than on the decline,
+          showing that the QPO frequency depends on accretion history rather than on
+          the instantaneous luminosity alone.
+\item Accretion at low mass-accretion rates: discovery of a bimodal luminosity distribution
+and a transition to spin equilibrium in the persistent
+Be/X-ray pulsar 2RXP~J130159.6$-$635806;
+      studies of two-hump spectra in X-ray pulsars,
+      including the first quantitative constraint on
+      the transition luminosity in 1A~1118$-$61;
+      contributions to studies of accretion onto
+      neutron stars at low luminosities and in quiescence.
+    \item Discovery of a 0.8-mHz QPO and associated timing transitions in SXP31.0.
+
+\item Development and benchmarking of statistical methods for
+      pulsar geometry inference using simulated X-ray polarization
+      data, including binned and unbinned likelihoods; investigation
+      of parameter recovery, systematic biases and robustness
+      to polarization model assumptions.
+    \item \textbf{Collaborative studies:} contributions to X-ray spectral
+analysis in polarimetric and multiwavelength studies of
+X-ray and gamma-ray binaries.
+\end{itemize}
+
+\vspace{0.3em}
+\textbf{Space Research Institute of the Russian Academy of Sciences (IKI RAS)} (2021--2023)\\
+\textit{Senior Laboratory Assistant} (part-time), High-Energy Astrophysics Department
+\begin{itemize}[leftmargin=*, topsep=0.2em, itemsep=0.1em]
+    \item Analysis of SRG/ART-XC, NuSTAR and Swift data of newly discovered and poorly
+          studied X-ray pulsars; four first-author MNRAS papers (2022--2023).
+    \item Identification of the transition to supercritical
+accretion in RX~J0440.9$+$4431 and determination
+of its critical luminosity.
+\end{itemize}
+
+%======================
+% Publications
+%======================
+\section*{Publications --- First Author}
+\begin{enumerate}[leftmargin=*]
+  \item \pubitem
+    {The rise and fall of 1A~1118$-$61: First evidence for frequency hysteresis of
+     quasi-periodic oscillations in an X-ray pulsar}
+    {\me, Tsygankov S.~S., Molkov S.~V., Xiao H., Kong L., Zhao Q.~C., Ji L.,
+     Mushtukov A.~A., Lapshov I.~Yu., Lutovinov A.~A., Tkachenko A.~Yu., Feng H.,
+     Zhang S.~N., Li X.~B., Zhang S., Poutanen J.}
+    {Submitted to \textit{A\&A}.
+     \href{https://arxiv.org/abs/2611.20091}{arXiv:2611.20091}}
+    {2026}
+  \item \pubitem
+    {The low-luminosity state of the Be/X-ray pulsar IGR~J06074$+$2205}
+    {\me, Tsygankov S.~S., Krivonos R., Mushtukov A.~A., Poutanen J.}
+    {\textit{A\&A}, in press.
+     \href{https://arxiv.org/abs/2611.23011}{arXiv:2611.23011}}
+    {2026}
+
+  \item \pubitem
+    {Detection and luminosity-dependent evolution of the high-energy hump in the
+     Be/X-ray pulsar 1A~1118$-$61}
+    {\me, Tsygankov S.~S., Molkov S.~V., Xiao H., Zhao Q.~C., Ji L., Mushtukov A.~A.,
+     Lapshov I.~Yu., Lutovinov A.~A., Tkachenko A.~Yu., Feng H., Zhang S.~N., Li X.~B.,
+     Zhang S., Poutanen J.}
+    {\textit{A\&A}, in press.
+     \href{https://arxiv.org/abs/2606.16805}{arXiv:2606.16805}}
+    {2026}
+
+
+
+  \item \pubitem
+    {First detection of X-ray polarization from the long-period X-ray pulsar 4U~1954$+$319}
+    {\me, Kong L., Forsblom S.~V., Zhou M., Liu H., Zhao Q., Tsygankov S.~S.,
+     Santangelo A., \\Poutanen J.}
+    {\textit{A\&A} 710, A36. \href{https://doi.org/10.1051/0004-6361/202558439}{doi:10.1051/0004-6361/202558439}}
+    {2026}
+
+  \item \pubitem
+    {Discovery of a 0.8-mHz quasi-periodic oscillation in the transient X-ray pulsar
+     SXP31.0 and associated timing transitions}
+    {\me, Tsygankov S.~S., Molkov S.~V., Lapshov I.~Yu., Lutovinov A.~A.,
+     Tkachenko A.~Yu., Mushtukov A.~A., Poutanen J.}
+    {\textit{A\&A} 705, A141. \href{https://doi.org/10.1051/0004-6361/202556076}{doi:10.1051/0004-6361/202556076}}
+    {2026}
+
+  \item \pubitem
+    {Discovery of a bimodal luminosity distribution in the persistent Be/X-ray pulsar\\
+     2RXP~J130159.6$-$635806}
+    {\me, Tsygankov S.~S., Chernyakova M., Malyshev D., Poutanen J.}
+    {\textit{A\&A} 698, A71. \href{https://doi.org/10.1051/0004-6361/202453378}{doi:10.1051/0004-6361/202453378}}
+    {2025}
+
+  \item \pubitem
+    {RX~J0440.9$+$4431: another supercritical X-ray pulsar}
+    {\me, Tsygankov S.~S., Doroshenko V., Molkov S.~V., Lutovinov A.~A.,
+     Mushtukov A.~A., Poutanen J.}
+    {\textit{MNRAS} 524, 5213. \href{https://doi.org/10.1093/mnras/stad2124}{doi:10.1093/mnras/stad2124}}
+    {2023}
+
+  \item \pubitem
+    {First characterization of a new high-mass X-ray binary in the LMC\\
+     eRASSU~J050810.4$-$660653 with SRG/ART-XC, NuSTAR, and Swift}
+    {\me, Tsygankov S.~S., Lutovinov A.~A., Mushtukov A.~A., Mereminskiy I.~A.,
+     Molkov S.~V., Semena A.~N.}
+    {\textit{MNRAS} 514, 4018. \href{https://doi.org/10.1093/mnras/stac1608}{doi:10.1093/mnras/stac1608}}
+    {2022}
+
+  \item \pubitem
+    {Discovery of a pulse-phase-transient cyclotron line in the X-ray pulsar
+     Swift\,J1808.4$-$1754 and identification of an optical companion}
+    {\me, Tsygankov S.~S., Lutovinov A.~A., Djupvik A.~A., Karasev D.~I., Molkov S.~V.}
+    {\textit{MNRAS} 514, 2707. \href{https://doi.org/10.1093/mnras/stac1462}{doi:10.1093/mnras/stac1462}}
+    {2022}
+
+  \item \pubitem
+    {On the nature of the X-ray pulsar XTE\,J1859$+$083 and its broad-band properties}
+    {\me, Tsygankov S.~S., Djupvik A.~A., Karasev D.~I., Lutovinov A.~A.,
+     Buckley D.~A.~H., Gromadzki M., Poutanen J.}
+    {\textit{MNRAS} 509, 5955. \href{https://doi.org/10.1093/mnras/stab3362}{doi:10.1093/mnras/stab3362}}
+    {2022}
+\end{enumerate}
+
+\section*{Publications --- Co-authored Papers}
+\begin{enumerate}[leftmargin=*]
+
+  \item \pubitem
+    {Low-state X-ray spectra of magnetized neutron stars:
+     Probing accretion regimes in SFXTs}
+    {Xiao H., Tsygankov S.~S., \me, Mushtukov A.~A., et al.}
+    {\href{https://arxiv.org/abs/2611.22787}{arXiv:2611.22787}}
+    {2026}
+\item \pubitem
+  {Hybrid electrons responsible for X-ray polarization
+   in the soft state of Cygnus X-1}
+  {Bocharova A., Veledina A., Zdziarski A.~A.,
+   Poutanen J., \me, Kravtsov V., Lubinski P.,
+   Niedzwiecki A., Szanecki M.}
+  {Submitted to \textit{A\&A}.}
+  {2026}
+  \item \pubitem
+    {Real-time observations of the transition to the quiescent
+     state in an accreting magnetised neutron star:
+     No propeller required?}
+    {Tsygankov S.~S., Lipunova G., Suleimanov V.~F., \me, et al.}
+    {\textit{A\&A} 714, A8. \href{https://doi.org/10.1051/0004-6361/202660618}{doi:10.1051/0004-6361/202660618}}
+    {2026}
+
+  \item \pubitem
+    {X-ray polarization in the soft state of Cyg~X-1}
+    {Nied\'zwiecki A., Szanecki M., Veledina A.,
+     Zdziarski A.~A., et al. (including \me)}
+    {\textit{A\&A} 711, A281. \href{https://doi.org/10.1051/0004-6361/202659776}{doi:10.1051/0004-6361/202659776}}
+    {2026}
+
+  \item \pubitem
+    {X-Ray Polarization from the Atoll 4U~1735$-$44
+     Suggests a Low Inclination}
+    {D\'iaz Teodori M.~A., Bobrikova A., Gnarini A.,
+     Ursini F., et al. (including \me)}
+    {\textit{ApJ} 1002, 143. \href{https://doi.org/10.3847/1538-4357/ae5a8e}{doi:10.3847/1538-4357/ae5a8e}}
+    {2026}
+
+  \item \pubitem
+    {Discovery of High X-Ray Polarization from the Neutron
+     Star Low-mass X-Ray Binary Cyg~X-2 on the Horizontal Branch}
+    {Gnarini A., Ravi S., Kaaret P., Bobrikova A.,
+     et al. (including \me)}
+    {\textit{ApJ} 997, 299. \href{https://doi.org/10.3847/1538-4357/ae2ad0}{doi:10.3847/1538-4357/ae2ad0}}
+    {2026}
+
+  \item \pubitem
+    {Probing the polarized emission from the accretion-powered
+     pulsar 4U~1907$+$09 with IXPE}
+    {Zhou M., Ducci L., Liu H., Tsygankov S.~S.,
+     et al. (including \me)}
+    {\textit{A\&A} 700, A283. \href{https://doi.org/10.1051/0004-6361/202555011}{doi:10.1051/0004-6361/202555011}}
+    {2025}
+
+  \item \pubitem
+    {Exploring polarization and geometry in the
+     X-ray pulsar 4U~1538$-$52}
+    {Loktev V., Forsblom S.~V., Tsygankov S.~S., Poutanen J.,
+     et al. (including \me)}
+    {\textit{A\&A} 698, A22. \href{https://doi.org/10.1051/0004-6361/202554151}{doi:10.1051/0004-6361/202554151}}
+    {2025}
+
+  \item \pubitem
+    {Multiwavelength coverage of the 2024 periastron passage
+     of PSR~B1259$-$63/LS~2883}
+    {Chernyakova M., Malyshev D., van Soelen B.,
+     Finn Gallagher A., et al. (including \me)}
+    {\textit{MNRAS} 536, 247. \href{https://doi.org/10.1093/mnras/stae2621}{doi:10.1093/mnras/stae2621}}
+    {2025}
+
+  \item \pubitem
+    {Studying geometry of the ultraluminous X-ray pulsar
+     Swift~J0243.6$+$6124 using X-ray and optical polarimetry}
+    {Poutanen J., Tsygankov S.~S., Doroshenko V.,
+     Forsblom S.~V., et al. (including \me)}
+    {\textit{A\&A} 691, A123. \href{https://doi.org/10.1051/0004-6361/202450696}{doi:10.1051/0004-6361/202450696}}
+    {2024}
+
+  \item \pubitem
+    {X-ray polarimetry of X-ray pulsar X Persei:
+     another orthogonal rotator?}
+    {Mushtukov A.~A., Tsygankov S.~S., Poutanen J.,
+     Doroshenko V., et al. (including \me)}
+    {\textit{MNRAS} 524, 2004. \href{https://doi.org/10.1093/mnras/stad1961}{doi:10.1093/mnras/stad1961}}
+    {2023}
+
+  \item \pubitem
+    {Complex variations in X-ray polarization in the
+     X-ray pulsar LS~V~$+$44~17/RX~J0440.9$+$4431}
+    {Doroshenko V., Poutanen J., Heyl J., Tsygankov S.~S.,
+     et al. (including \me)}
+    {\textit{A\&A} 677, A57. \href{https://doi.org/10.1051/0004-6361/202347088}{doi:10.1051/0004-6361/202347088}}
+    {2023}
+
+\end{enumerate}
+
+\section*{Astronomer's Telegrams}
+\textit{7 telegrams, including 4 as first author.}
+
+\begin{enumerate}[leftmargin=*, itemsep=0.2em]
+
+    \item \me, et al. (2026).
+          Continued rise of the 2026 outburst of 1A~1118$-$61
+          observed with NuSTAR. ATel \#17626.
+
+    \item \me, et al. (2025).
+          First detection of X-ray polarization in the symbiotic
+          X-ray binary 4U~1954$+$319 with IXPE. ATel \#17464.
+
+    \item \me, et al. (2025).
+          Dramatic changes in the timing behavior of SXP~31.0
+          as seen by NuSTAR and SRG/ART-XC during the ongoing
+          type II outburst. ATel \#17216.
+
+    \item Coley J.~B., et al. (including \me) (2023).
+          Continued X-ray Monitoring of LS~V~$+$44~17 with
+          NICER, Swift/BAT, and MAXI. ATel \#15907.
+
+    \item \me, et al. (2023).
+          NuSTAR observation of RX~J0440.9$+$4431 near the peak
+          of the 2022--2023 giant outburst. ATel \#15874.
+
+    \item Pal S., et al. (including \me) (2023).
+          Rebrightening of 1 Crab from LS~V~$+$44~17 observed
+          by Swift/BAT and NICER. ATel \#15868.
+
+    \item Haberl F., \me, et al. (2021).
+          eRASSU~J050810.4$-$660653 in  LMC:
+          Discovery of X-ray pulsations with XMM-Newton
+          and NuSTAR. ATel \#15133.
+
+\end{enumerate}
+%======================
+% Grants
+%======================
+\section*{Fellowships and Grants}
+\begin{itemize}[leftmargin=*]
+    \item \cvitem{\textbf{Wihuri Foundation Grant}: doctoral research (€32,000)}{\cvmonthyear{Oct}{2025}}
+    \item \cvitem{\textbf{Wihuri Foundation Grant}: doctoral research (€30,000)}{\cvmonthyear{Oct}{2024}}
+    \item \cvitem{\textbf{EDUFI Fellowship}: doctoral research (€17,100)}{\cvmonthyear{Oct}{2024}}
+
+    \vspace{0.3em}
+    \item[\hspace{0.5em}] \textbf{\textit{Travel Grants}}
+    \vspace{0.2em}
+    \item \cvitem{The Turku University Foundation (€800)}{\cvmonthyear{Apr}{2026}}
+    \item \cvitem{University of Turku EXACTUS travel grant (€2,000)}{\daterange{2025}{2026}}
+    \item \cvitem{AAS High Energy Astrophysics Division (HEAD) travel grant (\$500)}{\cvmonthyear{Oct}{2025}}
+    \item \cvitem{Frontiers in X-ray Polarimetry (FiXP) Academy travel grant (€1,200)}{\cvmonthyear{Mar}{2025}}
+\end{itemize}
+
+%======================
+% Proposals
+%======================
+\section*{Accepted Observing Proposals (as PI)}
+\textit{12 accepted observing programs as PI, including
+four IXPE General Observer programs totaling 1.6\,Ms
+and $\sim$600\,ks of Director's Discretionary Time.}
+% TODO: add cycle numbers (e.g. "IXPE GO Cycle 2") and Co-I proposals if any
+
+\textbf{General Observer:}
+\begin{itemize}[leftmargin=*]
+    \item \cvitem{IXPE Cycle 4: 4U~1909$+$07
+          (400\,ks, Category A, proposal \#4034)}{2026}
+    \item \cvitem{IXPE Cycle 4: OAO~1657$-$415
+          (400\,ks, Category C, proposal \#4039)}{2026}
+    \item \cvitem{NuSTAR Cycle 12: X~Persei
+          (80\,ks, Category A, proposal \#12052)}{2026}
+    \item \cvitem{IXPE Cycle 3: GX~1$+$4
+          (400\,ks, Category C, proposal \#3090)}{2025}
+    \item \cvitem{IXPE Cycle 3: 1E~1145.1$-$6141
+          (400\,ks, Category C, proposal \#3089)}{2025}
+    \item \cvitem{Insight-HXMT: cyclotron line harmonics
+          in X-ray pulsars}{2024}
+\end{itemize}
+\textbf{Director's Discretionary Time (ToO):}
+\begin{itemize}[leftmargin=*]
+    \item \cvitem{NuSTAR 100\,ks: 1A~1118$-$61}{\monthrange{Jan}{Feb}{2026}}
+    \item \cvitem{IXPE 194\,ks: 4U~1954$+$319}{\cvmonthyear{Oct}{2025}}
+    \item \cvitem{NuSTAR 41\,ks: 4U~1954$+$319}{\cvmonthyear{Oct}{2025}}
+    \item \cvitem{NuSTAR 140\,ks: SXP\,31.0}{\cvmonthyear{May}{2025}}
+    \item \cvitem{NuSTAR 59\,ks: LS~V~$+$44~17}{\monthrange{Jan}{Apr}{2023}}
+    \item \cvitem{NuSTAR 56\,ks: eRASSU~J050810.4$-$660653}{\cvmonthyear{Dec}{2021}}
+\end{itemize}
+\noindent\textbf{Swift:} 1A 1118$-$61, SXP31.0, 4U 1954+319,
+2RXP J130159.6$-$635806, RX J0032.9$-$7348, V 0332+53,
+RX J0520.5$-$6932, MAXI J1915+099, AX J1910.7+0917,
+LS V +44 17, eRASSU J050810.4$-$660653, Swift J1808.4$-$1754.
+
+\medskip
+\noindent\textbf{NICER:} SXP31.0, RX J0032.9$-$7348,
+V 0332+53, RX J0520.5$-$6932, IGR J06074+2205.
+
+%======================
+% Talks
+%======================
+\section*{Selected Talks}
+\textit{15 talks in total, including 5 invited talks and seminars.}
+
+\textbf{Invited talks and seminars}
+\begin{itemize}[leftmargin=*, itemsep=0.25em, topsep=0.25em, parsep=0pt, partopsep=0pt]
+    \item \cvitem{ISSI Workshop ``Polarimetric Insight into Extreme Magnetism'', Bern, Switzerland ---
+          \textit{Testing pulsar geometry constraint methods with simulated polarization data}}{\cvmonthyear{Feb}{2026}}
+    \item \cvitem{THEAPA Group Meeting, University of Maryland, USA ---
+          \textit{Bimodal luminosity distribution in 2RXP~J130159.6$-$635806}}{\cvmonthyear{Mar}{2025}}
+    \item \cvitem{Princeton University, USA --- \textit{RX~J0440.9$+$4431 in the supercritical accretion regime}}{\cvmonthyear{Sep}{2023}}
+    \item \cvitem{Ioffe Institute, St.~Petersburg --- \textit{RX~J0440.9$+$4431 in the supercritical accretion regime}}{\cvmonthyear{Sep}{2023}}
+    \item \cvitem{St.~Petersburg State University --- \textit{The nature of the X-ray pulsar XTE~J1859$+$083}}{\cvmonthyear{Dec}{2021}}
+\end{itemize}
+
+\textbf{Selected contributed talks}
+\begin{itemize}[leftmargin=*, itemsep=0.25em, topsep=0.25em, parsep=0pt, partopsep=0pt]
+    \item \cvitem{46th COSPAR Scientific Assembly, Florence, Italy ---
+          \textit{First detection of X-ray polarization from the long-period X-ray pulsar 4U~1954$+$319}}{\cvmonthyear{Aug}{2026}}
+    \item \cvitem{EAS Annual Meeting, Lausanne, Switzerland ---
+          \textit{A 0.8-mHz QPO and timing transitions in SXP31.0}}{\cvmonthyear{Jul}{2026}}
+    \item \cvitem{Nordic-Baltic Astronomy Days, Finland ---
+          \textit{X-ray polarization from 4U~1954$+$319}}{\cvmonthyear{May}{2026}}
+    \item \cvitem{22nd Meeting of the AAS High Energy Astrophysics Division, USA ---
+          \textit{A 0.8-mHz QPO and timing transitions in SXP\,31.0}}{\cvmonthyear{Oct}{2025}}
+    \item \cvitem{Physics of Neutron Stars Conference, Ioffe Institute, St.~Petersburg ---
+          \textit{RX~J0440.9$+$4431 in the supercritical accretion regime}}{\cvmonthyear{Jul}{2023}}
+\end{itemize}
+
+%======================
+% Teaching & Mentoring
+%======================
+\section*{Teaching and Mentoring}
+
+\textbf{Cambridge Centre for International Research (CCIR)} (2026--present)\\
+\textit{Teaching Assistant --- Cambridge Future Scholar Programme}
+\begin{itemize}[leftmargin=*, topsep=0.2em, itemsep=0.1em]
+    \item Lead small-group teaching sessions and supervise individual student research projects.
+    \item Guide students through project design and preparation of scientific papers;
+          review manuscripts and provide academic feedback.
+    \item Collaborate with the lecturer on course materials and teaching plans.
+\end{itemize}
+
+\vspace{0.3em}
+\textbf{University of Turku} (2025)\\
+\textit{Teaching Assistant --- Observational X-ray and Gamma-ray Astrophysics (MSc level)}
+\begin{itemize}[leftmargin=*, topsep=0.2em, itemsep=0.1em]
+    \item Delivered practical sessions on X-ray and gamma-ray data analysis.
+    \item Marked homework and data-analysis assignments and provided feedback to students.
+\end{itemize}
+
+%======================
+% Skills
+%======================
+\section*{Technical Skills}
+
+\begin{itemize}[leftmargin=*, topsep=0.2em, itemsep=0.1em]
+    \item \textbf{Statistical inference:} likelihood-based parameter
+      estimation, Monte Carlo simulations, parameter recovery,
+      assessment of systematic biases, and model validation.
+\item \textbf{Programming and scientific computing:}
+      Python 3, C, Fortran 90,  Bash.
+    \item \textbf{Languages:} English (fluent),
+          Russian (native), Finnish (basic).
+\end{itemize}
+%======================
+% Awards
+%======================
+\section*{Awards, Honors and Media}
+\begin{itemize}[leftmargin=*]
+    \item \cvitem{IKI RAS Best Scientific Work Prize for researchers under 35
+          (\href{https://iki.cosmos.ru/en/node/1272}{press release})}{2023}
+    \item \cvitem{Enhanced Academic Scholarship of St.~Petersburg State University for academic and research excellence}{\daterange{2020}{2024}}
+    \item \cvitem{Personal Scholarship of the Government of St.~Petersburg in Physics}{\daterange{2018}{2020}}
+\item \cvitem{Media coverage of RX~J0440.9$+$4431 entering the
+      supercritical accretion regime:
+      \href{https://www.cosmos.esa.int/web/integral/pom-generation?p_p_id=com_liferay_iframe_web_portlet_IFramePortlet_INSTANCE_cPRGXJw9FQjM&_com_liferay_iframe_web_portlet_IFramePortlet_INSTANCE_cPRGXJw9FQjM_iframe_yr=2023&_com_liferay_iframe_web_portlet_IFramePortlet_INSTANCE_cPRGXJw9FQjM_iframe_mon=06&_com_liferay_iframe_web_portlet_IFramePortlet_INSTANCE_cPRGXJw9FQjM_iframe_extn=jpg}
+      {ESA INTEGRAL Picture of the Month} and
+      \href{https://iki.cosmos.ru/en/news/transient-x-ray-pulsar-rx-j0440-94431-switched-super-critical-regime-accretion-first-time}
+      {IKI RAS press release}.}
+      {\cvmonthyear{Jun}{2023}}
+\end{itemize}
+
+%======================
+% Service
+%======================
+\section*{Professional Service and Memberships}
+\begin{itemize}[leftmargin=*]
+    \item \cvitem{Referee for \textit{The Astrophysical Journal}, \textit{Astronomy \& Astrophysics}, \textit{Advances in Space Research}}{}
+    \item \cvitem{NewAthena Science Community member}{\daterange{2025}{present}}
+    \item \cvitem{Member of the Finnish Astronomical Society (FAS)}{\daterange{2025}{present}}
+    \item \cvitem{Member of the European Astronomical Society (EAS)}{\daterange{2026}{present}}
+\end{itemize}
+
+\end{document}
